@@ -1,10 +1,5 @@
 'use server';
 
-import { 
-  createUserWithEmailAndPassword, 
-  signInWithEmailAndPassword 
-} from 'firebase/auth';
-import { auth } from '@/lib/firebase/config';
 import { z } from 'zod';
 
 const AuthSchema = z.object({
@@ -16,6 +11,14 @@ type AuthState = {
   message: string;
   success: boolean;
   user?: any;
+};
+
+// Mock user object for demonstration
+const mockUser = {
+  uid: 'mock-user-id-123',
+  email: 'test@example.com',
+  displayName: 'Mock User',
+  role: 'admin',
 };
 
 export async function registerUser(prevState: AuthState, formData: FormData): Promise<AuthState> {
@@ -30,14 +33,13 @@ export async function registerUser(prevState: AuthState, formData: FormData): Pr
     };
   }
   
-  const { email, password } = validatedFields.data;
+  console.log('Mock Registration with:', validatedFields.data.email);
 
-  try {
-    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-    return { message: 'Registration successful!', success: true, user: userCredential.user };
-  } catch (error: any) {
-    return { message: error.message || 'Registration failed.', success: false };
-  }
+  return { 
+    message: 'Registration successful!', 
+    success: true, 
+    user: { ...mockUser, email: validatedFields.data.email } 
+  };
 }
 
 export async function loginUser(prevState: AuthState, formData: FormData): Promise<AuthState> {
@@ -51,13 +53,12 @@ export async function loginUser(prevState: AuthState, formData: FormData): Promi
       success: false,
     };
   }
+  
+  console.log('Mock Login with:', validatedFields.data.email);
 
-  const { email, password } = validatedFields.data;
-
-  try {
-    const userCredential = await signInWithEmailAndPassword(auth, email, password);
-    return { message: 'Login successful!', success: true, user: userCredential.user };
-  } catch (error: any) {
-    return { message: error.message || 'Login failed.', success: false };
-  }
+  return { 
+    message: 'Login successful!', 
+    success: true, 
+    user: { ...mockUser, email: validatedFields.data.email } 
+  };
 }
