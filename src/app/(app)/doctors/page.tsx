@@ -41,7 +41,7 @@ export default async function DoctorsPage() {
       )
     }
 
-    const doctors: Doctor[] = await getDoctors(auth.currentUser?.uid || "");
+    const doctors: Doctor[] = await getDoctors();
     
     const emptyState = (
       <div className="text-center">

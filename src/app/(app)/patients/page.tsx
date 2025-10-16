@@ -18,7 +18,7 @@ const columns = [
 ];
 
 export default async function PatientsPage() {
-    const patients: Patient[] = await getPatients(auth.currentUser?.uid || "");
+    const patients: Patient[] = await getPatients();
 
     const emptyState = (
       <div className="text-center">

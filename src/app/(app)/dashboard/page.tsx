@@ -14,8 +14,8 @@ export default async function DashboardPage() {
   
   // For this example, we'll fetch all data, which is insecure without rules.
   // In a real app, Firestore rules MUST protect this data.
-  const patients = await getPatients(auth.currentUser?.uid || '');
-  const doctors = await getDoctors(auth.currentUser?.uid || '');
+  const patients = await getPatients();
+  const doctors = await getDoctors();
   
   return (
     <div>

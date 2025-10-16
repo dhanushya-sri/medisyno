@@ -22,9 +22,8 @@ export const addPatient = async (patientData: Omit<Patient, 'id' | 'createdAt'>)
   return docRef.id;
 };
 
-export const getPatients = async (userId: string) => {
-  const q = query(collection(db, 'patients'), where('createdBy', '==', userId));
-  const querySnapshot = await getDocs(q);
+export const getPatients = async () => {
+  const querySnapshot = await getDocs(collection(db, 'patients'));
   const patients: Patient[] = [];
   querySnapshot.forEach((doc) => {
     patients.push({ id: doc.id, ...doc.data() } as Patient);
@@ -59,10 +58,8 @@ export const addDoctor = async (doctorData: Omit<Doctor, 'id' | 'createdAt'>) =>
   return docRef.id;
 };
 
-export const getDoctors = async (userId: string) => {
-  // In a real app, you might not want to scope doctors to users, but we do for this example
-  const q = query(collection(db, 'doctors'), where('createdBy', '==', userId));
-  const querySnapshot = await getDocs(q);
+export const getDoctors = async () => {
+  const querySnapshot = await getDocs(collection(db, 'doctors'));
   const doctors: Doctor[] = [];
   querySnapshot.forEach((doc) => {
     doctors.push({ id: doc.id, ...doc.data() } as Doctor);

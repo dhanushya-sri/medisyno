@@ -22,7 +22,7 @@ export default async function PatientDetailPage({ params }: { params: { id: stri
   }
 
   // Fetch all doctors for the assignment dropdown
-  const allDoctors = await getDoctors(auth.currentUser.uid);
+  const allDoctors = await getDoctors();
   const assignedDoctors = await getAssignedDoctorsForPatient(params.id);
 
   return (
