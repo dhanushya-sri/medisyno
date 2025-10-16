@@ -1,8 +1,7 @@
 'use client';
 
-import { useFormState } from 'react-dom';
+import { useActionState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { useEffect } from 'react';
 
 import { updateDoctorAction } from '../actions';
 import type { Doctor } from '@/lib/types';
@@ -18,7 +17,7 @@ const initialState = {
 
 export function EditDoctorForm({ doctor }: { doctor: Doctor }) {
   const updateDoctorWithId = updateDoctorAction.bind(null, doctor.id);
-  const [state, formAction] = useFormState(updateDoctorWithId, initialState);
+  const [state, formAction] = useActionState(updateDoctorWithId, initialState);
   const { toast } = useToast();
 
   useEffect(() => {

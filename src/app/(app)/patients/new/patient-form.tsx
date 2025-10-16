@@ -1,8 +1,7 @@
 'use client';
 
-import { useFormState } from 'react-dom';
+import { useActionState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { useEffect } from 'react';
 
 import { createPatientAction } from '../actions';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -21,7 +20,7 @@ const initialState = {
 };
 
 export function PatientForm() {
-  const [state, formAction] = useFormState(createPatientAction, initialState);
+  const [state, formAction] = useActionState(createPatientAction, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
